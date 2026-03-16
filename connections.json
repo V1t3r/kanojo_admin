@@ -1,8 +1,0 @@
-[
-    {
-        "name": "Local MongoDB",
-        "uri": "mongodb://localhost:27017/",
-        "db_name": "barcode_kanojo",
-        "active": true
-    }
-]
