@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>{{ t.posts_title }}</h2>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>{{ t.nav_users }}</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>{{ t.actions }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.user_name }} ({{ post.user_id }})</td>
+            <td>{{ post.body }}</td>
+            <td>{{ post.created_at }}</td>
+            <td>
+                <form action="/posts/delete/{{ post._id }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('{{ t.delete_post_confirm }}')">{{ t.delete }}</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>{{ t.index_title }}</h2>
+
+{% if db_error %}
+<div class="alert alert-warning">
+    {{ t.db_error }}
+    <a href="/settings" class="btn btn-sm btn-primary ml-2">{{ t.nav_settings }}</a>
+</div>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>{{ t.money }}</th>
+            <th>{{ t.tickets }}</th>
+            <th>{{ t.stamina }}</th>
+            <th>{{ t.actions }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id or user._id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.money }}</td>
+            <td>{{ user.tickets }}</td>
+            <td>{{ user.stamina }}</td>
+            <td>
+                <a href="/user/{{ user._id or user.id }}" class="btn btn-sm btn-primary">{{ t.select }}</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

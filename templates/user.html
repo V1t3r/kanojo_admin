@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>{{ t.user_details_title }}: {{ user.name }}</h2>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form action="/user/{{ user._id or user.id }}/update" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">{{ t.money }}</label>
+                        <input type="number" name="money" class="form-control" value="{{ user.money }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ t.tickets }}</label>
+                        <input type="number" name="tickets" class="form-control" value="{{ user.tickets }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ t.stamina }}</label>
+                        <input type="number" name="stamina" class="form-control" value="{{ user.stamina }}">
+                    </div>
+                    <button type="submit" class="btn btn-success">{{ t.save }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">Danger Zone</div>
+            <div class="card-body">
+                <p>IP: {{ user.last_ip or 'unknown' }}</p>
+                <form action="/user/{{ user._id or user.id }}/ban" method="POST" class="mb-2">
+                    <button type="submit" class="btn btn-warning w-100" onclick="return confirm('{{ t.ban_user }}?')">{{ t.ban_user }}</button>
+                </form>
+                <form action="/user/{{ user._id or user.id }}/delete" method="POST">
+                    <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('{{ t.delete_user_confirm }}')">{{ t.delete_user }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>Прочие данные пользователя:</h4>
+    <pre class="bg-light p-3">{{ user | tojson(indent=2) }}</pre>
+</div>
+{% endblock %}
