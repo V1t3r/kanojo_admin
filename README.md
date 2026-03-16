@@ -1,34 +1,63 @@
-# Базовая админка для Barcode Kanojo Server
+# Kanojo Admin Panel
 
-Эта панель позволяет управлять пользователями и модерировать посты.
+A lightweight administration dashboard for managing **Barcode Kanojo Server** users and content. This tool allows you to monitor user activity, manage player stats, and moderate social interactions.
 
-## Возможности
-- Просмотр списка пользователей.
-- Редактирование баланса (Золото, Билеты) и энергии (Стамина).
-- Бан пользователей по IP (добавление в `settings.ban_rules`).
-- Удаление постов пользователей.
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)
+![Flask](https://img.shields.io/badge/flask-2.0%2B-green.svg)
 
-## Установка
+## 🚀 Features
 
-1. Установите зависимости:
+- **User Management**: 
+  - Browse user lists with search/filter capabilities.
+  - View detailed user profiles.
+  - Modify player balances (Gold, Tickets) and energy (Stamina).
+  - Delete user accounts when necessary.
+- **Moderation**:
+  - Global post moderation: view and delete user posts.
+  - Security: Ban users by IP (updates `settings.ban_rules`).
+- **Connection Management**:
+  - Support for multiple MongoDB instances.
+  - Switch between production and development databases via the UI.
+- **Localization**:
+  - Built-in multi-language support (English and Russian).
+
+## 🛠️ Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/V1t3r/kanojo_admin.git
+   cd kanojo_admin
+   ```
+
+2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
    ```
 
-2. Настройте подключение к MongoDB через переменную окружения (опционально):
-   ```bash
-   set MONGO_URI=mongodb://localhost:27017/
-   ```
+3. **Configure Database**:
+   - By default, the app looks for a `connections.json` file.
+   - You can also set the MongoDB URI via environment variables:
+     ```bash
+     export MONGO_URI="mongodb://localhost:27017/"
+     ```
 
-3. Запустите приложение:
+4. **Run the application**:
    ```bash
    python app.py
    ```
+   The admin panel will be available at `http://127.0.0.1:5000`.
 
-Админка будет доступна по адресу: `http://127.0.0.1:5000`
+## 📂 Database Structure
 
-## Структура БД
-Админка ожидает наличие базы данных `barcode_kanojo` с коллекциями:
-- `users`: документы пользователей.
-- `posts`: сообщения.
-- `settings`: глобальные настройки (включая `ban_rules`).
+The panel expects a MongoDB database (default: `barcode_kanojo`) with the following collections:
+- `users`: User profiles and stats.
+- `posts`: Social feed entries.
+- `settings`: Global application settings, including `ban_rules`.
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+*Developed for the Barcode Kanojo Community.*
